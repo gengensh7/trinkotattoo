@@ -64,17 +64,21 @@ export async function createRelease(directory = ".release") {
 
 // Local snapshot for the post-deploy IndexNow comparison.
 function sitemapXml() {
-  const urls = sitemap().map(({ url, alternates }) => {
-    const links = Object.entries(alternates.languages).map(
-      ([language, href]) =>
-        `    <xhtml:link rel="alternate" hreflang="${language}" href="${href}" />`,
-    );
-    return ["  <url>", `    <loc>${url}</loc>`, ...links, "  </url>"].join(
-      "\n",
-    );
+  const urls = sitemap().map(({ url, lastModified, changeFrequency, priority }) => {
+    const modified = lastModified instanceof Date
+      ? lastModified.toISOString()
+      : lastModified;
+    return [
+      "  <url>",
+      `    <loc>${url}</loc>`,
+      modified && `    <lastmod>${modified}</lastmod>`,
+      changeFrequency && `    <changefreq>${changeFrequency}</changefreq>`,
+      priority !== undefined && `    <priority>${priority}</priority>`,
+      "  </url>",
+    ].filter(Boolean).join("\n");
   });
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.join("\n")}
 </urlset>
 `;

@@ -4,7 +4,7 @@ import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/metadata";
-import { jsonLd } from "@/lib/jsonLd";
+import { getJsonLd } from "@/lib/jsonLd";
 import { Header, SocialContacts } from "@/widgets/header";
 import { Footer } from "@/widgets/footer";
 import { GoogleAnalytics } from "@next/third-parties/google";
@@ -36,6 +36,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
+  const jsonLd = await getJsonLd(locale);
 
   return (
     <html lang={locale} className={`${montserrat.variable} `}>

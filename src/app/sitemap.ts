@@ -1,14 +1,21 @@
 import type { MetadataRoute } from "next";
 import { DOMAIN_URL } from "../lib/config.ts";
 
-export default function sitemap() {
-  const languages = {
-    ru: `${DOMAIN_URL}/`,
-    ro: `${DOMAIN_URL}/ro`,
-    "x-default": `${DOMAIN_URL}/`,
-  };
-  return ["/", "/ro"].map((pathname) => ({
-    url: `${DOMAIN_URL}${pathname}`,
-    alternates: { languages },
-  })) satisfies MetadataRoute.Sitemap;
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
+
+  return [
+    {
+      url: `${DOMAIN_URL}/`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    {
+      url: `${DOMAIN_URL}/ro`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+  ];
 }

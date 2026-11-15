@@ -112,7 +112,9 @@ export async function submitIndexNow({
       throw new Error("public sitemap does not match this release");
     for (const url of urls) {
       const html = await get(url);
-      if (canonicalUrls(html).length !== 1 || canonicalUrls(html)[0] !== url)
+      const canonicals = canonicalUrls(html);
+      // Next.js omits the root slash in metadata; URL.href restores it.
+      if (canonicals.length !== 1 || new URL(canonicals[0]).href !== url)
         throw new Error(`${url}: canonical URL mismatch`);
     }
     if (checkOnly) {

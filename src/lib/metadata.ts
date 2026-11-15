@@ -8,8 +8,11 @@ export async function pageMetadata(locale: Locale): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "metadata" });
   const pathname = getPathname({ locale, href: "/" });
   const url = `${DOMAIN_URL}${pathname}`;
+
   const title = t("title");
+
   const description = t("description");
+
   const image = {
     url: "/og_image.png",
     width: 1200,
@@ -20,8 +23,10 @@ export async function pageMetadata(locale: Locale): Promise<Metadata> {
 
   return {
     metadataBase: new URL(DOMAIN_URL),
+    applicationName: "TrinkoTattoo",
     title,
     description,
+    robots: { index: true, follow: true },
     alternates: {
       canonical: url,
       languages: {

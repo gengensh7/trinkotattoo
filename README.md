@@ -52,7 +52,7 @@ Cache Components and Partial Prefetching are enabled. `generateStaticParams` pre
 - `headers()` sets `Cache-Control: no-store` on `/.well-known/deployment.json`, so IndexNow can compare the deployed release with `.release` without reusing a stale identifier.
 - `createNextIntlPlugin()` automatically locates `src/i18n/request.ts` and connects it to next-intl. The locale proxy handles App Router i18n; no Next.js `i18n` config or experimental flags are needed.
 
-Canonical URLs, Open Graph, hreflang, sitemap and generated llms.txt use `/` and `/ro`. `src/app/sitemap.ts` defines the sitemap and supplies the same two URLs to the release script. The script serializes a local XML snapshot for IndexNow verification. Robots, the public key, release identity checks and production-only submission guards remain intact. Vercel can detect Next.js and use the package build command.
+Canonical URLs, Open Graph, hreflang, sitemap and generated llms.txt use `/` and `/ro`. Hreflang links are emitted in each page's `<head>` only; the sitemap uses plain sitemap XML without XHTML elements so browsers can display the native XML tree. `src/app/sitemap.ts` defines the sitemap and supplies the same two URLs to the release script. The script serializes a local XML snapshot for IndexNow verification. `src/lib/jsonLd.ts` describes the studio with a localized description, its current address and opening hours, telephone and booking contact, plus a localized service catalog matching the tattoo, permanent makeup, course and correction sections. Prices use MDL/EUR; starting prices and ranges are represented separately from fixed prices. Keep numeric JSON-LD prices in sync with the visible price and course translations. Robots, the public key, release identity checks and production-only submission guards remain intact. Vercel can detect Next.js and use the package build command.
 
 Local commands bind to `localhost`: binding to `127.0.0.1` caused the default-locale proxy rewrite to loop in the installed Next.js version. Open the printed `http://localhost:3000` URL.
 
@@ -75,6 +75,6 @@ VERCEL_ENV=production pnpm indexnow --check
 VERCEL_ENV=production pnpm indexnow
 ```
 
-The script verifies the production domain, deployed version, exact contents of the public key, sitemap, and page canonical URLs. Submissions are allowed only to the official IndexNow endpoint; network and API errors do not fail the build.
+The script verifies the production domain, deployed version, exact contents of the public key, sitemap, and page canonical URLs. Canonical comparison normalizes absolute URLs, treating a bare origin and its root slash as the same URL. Submissions are allowed only to the official IndexNow endpoint; network and API errors do not fail the build.
 
 `.next`, `.release`, `public/llms.txt`, and `public/.well-known/deployment.json` are generated artifacts excluded from Git.
