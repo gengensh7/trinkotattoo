@@ -1,0 +1,4 @@
+# Platform binaries are supplied by optional dependencies; no install scripts needed.
+allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false

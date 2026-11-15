@@ -1,0 +1,15 @@
+# TrinkoTattoo
+
+> Tattoo studio in Chișinău, Moldova. Official information is available in Russian and Romanian.
+
+## Pages
+- [Russian home page](__SITE_ORIGIN__/): tattoo services, permanent makeup, prices, tattoo training, portfolio, reviews and location.
+- [Romanian home page](__SITE_ORIGIN__/ro): the same studio information in Romanian.
+- [Sitemap](__SITE_ORIGIN__/sitemap.xml): canonical public URLs.
+
+## Contact and location
+- [Telegram](https://t.me/TrinkoTattoo)
+- [Map](https://www.google.com/maps?q=47.0200287,28.8473541)
+- Address: Str. Tighina 65, Chișinău, Moldova.
+
+Consult the linked pages for current prices and service details.

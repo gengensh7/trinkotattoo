@@ -1,0 +1,44 @@
+{
+  "name": "trinko-tattoo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "node scripts/next.mjs dev --hostname localhost",
+    "build": "node scripts/next.mjs build",
+    "start": "node scripts/next.mjs start --hostname localhost",
+    "typecheck": "tsc --noEmit",
+    "indexnow": "node scripts/indexnow.mjs",
+    "preview": "node scripts/next.mjs start --hostname localhost"
+  },
+  "dependencies": {
+    "@next/third-parties": "16.4.6",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "dayjs": "^1.11.23",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.73.0",
+    "next": "16.4.6",
+    "next-intl": "4.15.1",
+    "radix-ui": "^1.8.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-scroll": "^1.9.3",
+    "swiper": "^14.4.0",
+    "tailwind-merge": "3.7.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/leaflet": "1.9.21",
+    "@types/node": "26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/react-scroll": "^1.8.10",
+    "tailwindcss": "^4.3.5",
+    "typescript": "7.0.2"
+  }
+}

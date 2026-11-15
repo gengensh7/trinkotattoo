@@ -1,0 +1,215 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: var(--radius-card);
+  background: #202020;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 20%);
+}
+
+.viewport {
+  position: relative;
+  isolation: isolate;
+  flex: 1 0 auto;
+  min-height: 420px;
+  height: clamp(420px, 60svh, 640px);
+  background: #e8e6e1;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  font-family: inherit;
+}
+
+.canvas :global(.leaflet-tile-pane) {
+  filter: saturate(0.55);
+}
+
+.canvas :global(.leaflet-control-attribution) {
+  font-size: 16px;
+}
+
+.canvas :global(.leaflet-tooltip) {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.marker {
+  background: transparent;
+  border: 0;
+}
+
+.marker span {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: #202020;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 30%);
+}
+
+.marker span::after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  left: 17px;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 14px solid white;
+}
+
+.canvas .marker span img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.controls {
+  position: absolute;
+  z-index: 500;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px;
+  border-radius: 14px;
+  background: #202020;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 20%);
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  transition: background 150ms;
+}
+
+.controls button:hover {
+  background: #3b3b3b;
+}
+
+.controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.controls button:last-child {
+  margin-top: 4px;
+  color: #ff6b69;
+}
+
+.controls button:focus-visible, .status button:focus-visible {
+  outline: 3px solid #ff9695;
+  outline-offset: 3px;
+}
+
+.status {
+  position: absolute;
+  z-index: 450;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px 76px 24px 24px;
+  background: #e8e6e1;
+  color: #404040;
+  font-size: 16px;
+  text-align: center;
+}
+
+.status button {
+  padding: 10px 16px;
+  border: 1px solid #b8b5af;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.addressCard {
+  flex-shrink: 0;
+  padding: 28px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #ff817f;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrow span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.title {
+  margin-bottom: 24px;
+  color: white;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.addressRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #ff817f;
+}
+
+.addressRow > svg {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.address {
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.city {
+  margin-top: 4px;
+  color: #aaa;
+  font-size: 16px;
+}
+
+.hint {
+  margin: 20px 0 24px;
+  color: #c2c2c2;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+@media (max-width: 639px) {
+  .addressCard {
+    padding: 24px;
+  }
+  .card {
+    border-radius: var(--radius-card-mobile);
+  }
+}
