@@ -133,7 +133,7 @@ export async function SocialContacts() {
               </a>
               <a
                 className="no-underline text-white transition-colors duration-300 hover:text-accent-red focus-visible:text-accent-red"
-                href={"https://wa.me/79146506"}
+                href={"https://wa.me/37379146506"}
                 target={"_blank"}
                 rel={"noopener noreferrer"}
                 aria-label={t("accessibleLabel05")}

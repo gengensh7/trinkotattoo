@@ -10,6 +10,7 @@ const studioJsonLd = {
   "@id": `${DOMAIN_URL}/#tattoo-parlor`,
   name: "TrinkoTattoo",
   telephone: "+37379146506",
+  priceRange: "400–15000+ MDL",
   url: `${DOMAIN_URL}/`,
   image: `${DOMAIN_URL}/img/presentation-1.webp`,
   logo: `${DOMAIN_URL}/web-app-manifest-512x512.png`,

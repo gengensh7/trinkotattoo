@@ -54,7 +54,7 @@ export async function Footer() {
             </a>
             <a
               className="no-underline transition-colors duration-300 hover:text-accent-red focus-visible:text-accent-red"
-              href={"https://wa.me/79146506"}
+              href={"https://wa.me/37379146506"}
               rel={"noopener noreferrer"}
               target={"_blank"}
               aria-label={t("accessibleLabel04")}
