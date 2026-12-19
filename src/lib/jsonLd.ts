@@ -126,7 +126,7 @@ export async function getJsonLd(locale: Locale) {
             description: t("course.paragraph01"),
             provider,
           },
-          price: 450,
+          price: 550,
           priceCurrency: "EUR",
         },
         {
